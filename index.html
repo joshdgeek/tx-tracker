@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TxWatcher — Address Transaction Tracker</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./js/script.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen text-gray-800">
+    <div class="max-w-4xl mx-auto p-6">
+        <header class="mb-6">
+            <h1 class="text-3xl font-bold">TxWatcher</h1>
+            <p class="text-sm text-gray-600">Track transactions for any blockchain address.</p>
+        </header>
+
+        <main class="grid gap-6 md:grid-cols-2">
+            <!-- Controls -->
+            <section class="bg-white p-5 rounded-lg shadow">
+                <h2 class="font-semibold mb-3">Query</h2>
+                <label class="block text-sm mb-1">Address</label>
+                <input id="addressInput" class="w-full border rounded p-2 mb-3" placeholder="0x... or 1A..." />
+
+                <label class="block text-sm mb-1">Network</label>
+                <select id="networkSelect" class="w-full border rounded p-2 mb-3">
+                    <option value="ethereum">Ethereum (Etherscan)</option>
+                    <option value="bsc">BSC (BscScan)</option>
+                    <option value="polygon">Polygon (Polygonscan)</option>
+                </select>
+
+                <label class="block text-sm mb-1">Return count</label>
+                <select id="countSelect" class="w-full border rounded p-2 mb-3">
+                    <option>10</option>
+                    <option>25</option>
+                    <option>50</option>
+                    <option>100</option>
+                </select>
+
+                <div class="flex gap-2">
+                    <button id="fetchBtn"
+                        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Fetch</button>
+                    <button id="clearBtn" class="px-4 py-2 bg-gray-200 rounded">Clear</button>
+                </div>
+
+                <div id="status" class="mt-3 text-sm text-gray-600"></div>
+            </section>
+
+            <!-- Results -->
+            <section class="bg-white p-5 rounded-lg shadow md:col-span-1">
+                <h2 class="font-semibold mb-3">Returned hashes</h2>
+                <div id="hashList" class="space-y-2 max-h-[60vh] overflow-auto p-1"></div>
+
+                <div class="mt-4 flex gap-2">
+                    <button id="copyAllBtn" class="px-3 py-2 bg-green-600 text-white rounded">Copy all hashes</button>
+                    <button id="exportBtn" class="px-3 py-2 bg-yellow-500 text-white rounded">Export CSV</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="mt-6 text-xs text-gray-500 text-center">Copyright (c) 2025 [JOSHDGEEK]. Licensed for demo use
+            only.
+        </footer>
+    </div>
+
+    <!-- External Script -->
+    <script src="./txwatcher.js"></script>
+</body>
+
+</html>
